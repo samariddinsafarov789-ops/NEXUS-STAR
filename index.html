@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{
+ background:#100508;
+ color:white;
+ text-align:center;
+ font-family:Arial;
+}
+h1{color:#ff2345}
+.coin{
+ width:220px;
+ height:220px;
+ border-radius:50%;
+ border:6px solid #ff2345;
+ background:url("spider.jpg") center 40% / cover;
+ box-shadow:0 0 35px #ff002b;
+ cursor:pointer;
+}
+.coin:active{transform:scale(.94)}
+</style>
+</head>
+<body>
+<h1>NEXUS STAR</h1>
+<h2>⭐ <span id="stars">0</span> STAR</h2>
+<button class="coin" onclick="tap()"></button>
+<h3>⚡ <span id="energy">1000</span>/1000</h3>
+
+<script>
+let stars=Number(localStorage.stars||0);
+let energy=1000;
+
+function update(){
+ document.getElementById("stars").textContent=stars;
+ document.getElementById("energy").textContent=energy;
+ localStorage.stars=stars;
+}
+function tap(){
+ if(energy<=0)return;
+ stars++;
+ energy--;
+ update();
+}
+setInterval(()=>{
+ if(energy<1000){energy++;update();}
+},1000);
+update();
+</script>
+</body>
+</html>
